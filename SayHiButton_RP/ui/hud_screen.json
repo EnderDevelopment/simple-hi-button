@@ -1,0 +1,57 @@
+{
+  "namespace": "hud",
+  "say_hi_label": {
+    "type": "label",
+    "ignored": false,
+    "text": "Say Hi",
+    "color": [1.0, 1.0, 1.0, 1.0],
+    "layer": 101,
+    "anchor_from": "center",
+    "anchor_to": "center"
+  },
+  "say_hi_button": {
+    "type": "button",
+    "ignored": false,
+    "size": [70, 18],
+    "anchor_from": "top_right",
+    "anchor_to": "top_right",
+    "offset": [-14, 14],
+    "layer": 100,
+    "sound_name": "random.click",
+    "$say_hi_scope": "scope",
+    "button_mappings": [
+      {
+        "source_type": "pressed",
+        "ignored": false,
+        "actions": [
+          { "type": "execute", "command": "scriptevent say_hi:press" }
+        ]
+      }
+    ],
+    "controls": [
+      {
+        "default": {
+          "type": "panel",
+          "size": ["100%", "100%"],
+          "controls": [
+            {
+              "bg": {
+                "type": "image",
+                "texture": "textures/ui/dialog_background_opaque",
+                "size": ["100%", "100%"],
+                "color": [1.0, 1.0, 1.0, 0.8],
+                "layer": 100
+              }
+            },
+            { "label@hud.say_hi_label": {} }
+          ]
+        }
+      }
+    ]
+  },
+  "screen_hud": {
+    "controls": [
+      { "say_hi_button@hud.say_hi_button": {} }
+    ]
+  }
+}
